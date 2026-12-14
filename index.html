@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVATECH | Digital Solutions Agency</title>
+
+    <meta name="description" content="NOVATECH provides professional web development, UI UX design, SEO optimization and digital solutions for modern businesses.">
+
+    <meta name="keywords" content="NOVATECH, web development, digital agency, SEO services, UI UX design">
+
+    <meta name="author" content="NOVATECH">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="NOVATECH Digital Solutions">
+    <meta property="og:description" content="Building digital experiences that matter.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b1020;
+            color: white;
+        }
+
+        :root {
+            --blue: #5965f3;
+            --purple: #a855f7;
+            --muted: #a4acc0;
+            --card: #151c30;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #0b1020;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #202942;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 22px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #777fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #d0d5e3;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #858bff;
+        }
+
+        .nav-button {
+            background: var(--blue);
+            color: white;
+            padding: 13px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            max-width: 1200px;
+            margin: auto;
+            padding: 100px 20px;
+            display: flex;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .tag {
+            color: #9298ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #8187ff;
+        }
+
+        .hero-content p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-block;
+            padding: 15px 24px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .primary-btn {
+            background: var(--blue);
+            color: white;
+            border: none;
+        }
+
+        .primary-btn:hover {
+            background: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1px solid #626d89;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 45px;
+        }
+
+        .stats h3 {
+            color: #9298ff;
+            font-size: 25px;
+        }
+
+        .stats p {
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 90px 20px;
+        }
+
+        .about {
+            background: #10172a;
+            display: flex;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .about-image,
+        .about-content {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .about-content h2,
+        .section-heading h2,
+        .contact h2 {
+            font-size: 38px;
+            line-height: 1.3;
+            margin-bottom: 22px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        /* SERVICES */
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .service-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid #27314a;
+            padding: 30px 22px;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #777fff;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: #252b53;
+            color: #a3a7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 27px;
+            margin-bottom: 22px;
+        }
+
+        .service-card h3 {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: #10172a;
+        }
+
+        .contact-content {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-content > p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 17px;
+            background: #0b1020;
+            border: 1px solid #303a56;
+            border-radius: 7px;
+            color: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #8187ff;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #8992a8;
+        }
+
+        textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        #formMessage {
+            margin-top: 20px;
+            color: #9298ff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 45px 20px;
+            background: #080c18;
+            border-top: 1px solid #202942;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-button {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: #10172a;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero,
+            .about {
+                flex-direction: column;
+            }
+
+            .hero {
+                padding-top: 65px;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero-image img {
+                height: 300px;
+            }
+
+            .stats {
+                gap: 25px;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+            .about-content h2,
+            .section-heading h2,
+            .contact h2 {
+                font-size: 30px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 33px;
+            }
+
+            .stats {
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                NOVA<span>TECH</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="nav-button">Get Started</a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tag">WELCOME TO NOVATECH</span>
+
+                <h1>
+                    Building Digital
+                    <span>Experiences</span>
+                    That Matter.
+                </h1>
+
+                <p>
+                    We transform creative ideas into powerful digital
+                    solutions. Build your online presence with modern
+                    technology and innovative strategies.
+                </p>
+
+                <a href="#services" class="primary-btn">
+                    Explore Services
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+
+                <div class="stats">
+                    <div>
+                        <h3>50+</h3>
+                        <p>Projects</p>
+                    </div>
+
+                    <div>
+                        <h3>30+</h3>
+                        <p>Happy Clients</p>
+                    </div>
+
+                    <div>
+                        <h3>100%</h3>
+                        <p>Dedication</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900"
+                    alt="Professional web development workspace">
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about section" id="about">
+
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800"
+                    alt="Creative technology team working together">
+            </div>
+
+            <div class="about-content">
+
+                <span class="tag">ABOUT OUR COMPANY</span>
+
+                <h2>We Make Technology Work For You.</h2>
+
+                <p>
+                    NOVATECH is a digital solutions agency focused
+                    on creating modern, effective and user-friendly
+                    digital experiences.
+                </p>
+
+                <p>
+                    Our goal is to help individuals and businesses
+                    establish a strong online presence through
+                    creative design and reliable technology.
+                </p>
+
+                <a href="#contact" class="primary-btn">Contact Us</a>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="services section" id="services">
+
+            <div class="section-heading">
+
+                <span class="tag">WHAT WE OFFER</span>
+
+                <h2>Our Services & Features</h2>
+
+                <p>
+                    Everything you need to grow your business
+                    in the digital world.
+                </p>
+
+            </div>
+
+            <div class="service-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">⌘</div>
+                    <h3>Web Development</h3>
+                    <p>
+                        We create responsive, modern and
+                        user-friendly websites for businesses.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✦</div>
+                    <h3>UI/UX Design</h3>
+                    <p>
+                        Beautiful and easy-to-use designs
+                        that improve user experience.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">↗</div>
+                    <h3>SEO Optimization</h3>
+                    <p>
+                        Improve your website structure and
+                        search engine visibility with SEO.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Digital Solutions</h3>
+                    <p>
+                        Smart digital solutions to improve
+                        productivity and business growth.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact section" id="contact">
+
+            <div class="contact-content">
+
+                <span class="tag">LET'S CONNECT</span>
+
+                <h2>Have a Project in Mind?</h2>
+
+                <p>
+                    Let's work together to turn your ideas
+                    into something extraordinary.
+                </p>
+
+                <form id="contactForm">
+
+                    <input type="text" id="name"
+                        placeholder="Your Full Name" required>
+
+                    <input type="email" id="email"
+                        placeholder="Your Email Address" required>
+
+                    <textarea id="message"
+                        placeholder="Tell us about your project"
+                        required></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        Send Message →
+                    </button>
+
+                </form>
+
+                <p id="formMessage" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="#home" class="logo">
+            NOVA<span>TECH</span>
+        </a>
+
+        <p>Innovating Today. Building Tomorrow.</p>
+
+        <p>
+            © <span id="year"></span> NOVATECH.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Mobile Navigation
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function() {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        // Close Menu After Clicking
+
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+        // Automatic Current Year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Contact Form Demo
+
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            document.getElementById("formMessage").textContent =
+                "Thank you, " + name + "! Your message has been received in this demo.";
+
+            this.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
